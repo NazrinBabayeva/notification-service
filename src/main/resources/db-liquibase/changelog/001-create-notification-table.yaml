@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-notifications
+      author: nezrin
+      preConditions:
+        - tableExists:
+            tableName: notifications
+            schemaName: notification_schema
+      onFail: MARK_RAN
+      changes:
+        - createTable:
+            tableName: notifications
+            schemaName: notification_schema
+            columns:
+              - column:
+                  name: notification_id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
