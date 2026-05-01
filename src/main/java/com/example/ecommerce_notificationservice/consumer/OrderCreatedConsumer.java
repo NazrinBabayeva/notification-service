@@ -15,7 +15,7 @@ public class OrderCreatedConsumer {
 
     private final NotificationService notificationService;
 
-    @KafkaListener(topics = "order-created-topic",
+    @KafkaListener(topics = "order-events",
                    groupId = "notification-group")
     public void listen(OrderCreatedEvent orderEvent) {
 
