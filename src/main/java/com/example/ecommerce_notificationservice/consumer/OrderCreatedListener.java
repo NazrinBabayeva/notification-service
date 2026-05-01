@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class OrderCreatedListener {
 
     @KafkaListener(
-            topics = "order-created-topic",
+            topics = "order-events",
             groupId = "notification-log-group"
     )
     public void consume(OrderCreatedEvent event) {
